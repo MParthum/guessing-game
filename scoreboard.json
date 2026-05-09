@@ -1,0 +1,46 @@
+[
+  {
+    "name": "mcp",
+    "difficulty": "Easy",
+    "max_number": 10,
+    "max_attempts": 3,
+    "max_time_seconds": 30,
+    "max_score": 1560,
+    "score": 1054,
+    "attempts": 2,
+    "time_seconds": 3
+  },
+  {
+    "name": "mcp",
+    "difficulty": "Medium",
+    "max_number": 50,
+    "max_attempts": 6,
+    "max_time_seconds": 30,
+    "max_score": 3060,
+    "score": 1038,
+    "attempts": 5,
+    "time_seconds": 11
+  },
+  {
+    "name": "mcp",
+    "difficulty": "Easy",
+    "max_number": 10,
+    "max_attempts": 3,
+    "max_time_seconds": 30,
+    "max_score": 1560,
+    "score": 554,
+    "attempts": 3,
+    "time_seconds": 3
+  },
+  {
+    "name": "mcp",
+    "difficulty": "Easy",
+    "max_number": 10,
+    "max_attempts": 3,
+    "max_time_seconds": 30,
+    "max_score": 1560,
+    "score": 548,
+    "attempts": 3,
+    "time_seconds": 6
+  }
+]

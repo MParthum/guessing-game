@@ -1,0 +1,26 @@
+{
+  "easy": {
+    "max_number": 10,
+    "max_attempts": 3,
+    "max_time_seconds": 30
+  },
+  "medium": {
+    "max_number": 50,
+    "max_attempts": 6,
+    "max_time_seconds": 30
+  },
+  "hard": {
+    "max_number": 100,
+    "max_attempts": 10,
+    "max_time_seconds": 30
+  },
+  "theme": {
+    "banner": "cyan",
+    "rules": "yellow",
+    "success": "green",
+    "warning": "yellow",
+    "error": "red",
+    "info": "cyan",
+    "highlight": "green"
+  }
+}
