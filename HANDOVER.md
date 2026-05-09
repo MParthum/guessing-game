@@ -5,40 +5,38 @@ This is a terminal-based "Guess the Number" game implemented in Rust. It has evo
 
 ## Technical Architecture
 - **Language**: Rust (Edition 2024)
+- **Framework**: `ratatui` (0.30.0) with `crossterm` backend.
+- **Theming**: Implements a hardcoded **Catppuccin Mocha** color palette for all UI components.
 - **Dependencies**: 
-  - `rand` (0.10.1): Used for secret number generation dynamically based on difficulty (`rand::random_range(1..=max_num)`).
-  - `serde` & `serde_json`: Used for serializing/deserializing the scoreboard to `scoreboard.json` and configuration to `config.json`.
-  - `colored`, `console`, `dialoguer`: Used to power the Terminal UI, providing screen management, ANSI coloring, and interactive prompts.
+  - `rand` (0.8.6): Used for secret number generation.
+  - `serde` & `serde_json`: Used for persistence of scoreboard and config.
+  - `ratatui` & `crossterm`: Power the reactive event loop and UI rendering.
 - **Key Modules in `main.rs`**:
-  - `GameConfig`, `DifficultyLevel`, & `ThemeConfig`: Manages the parameters for Easy, Medium, and Hard difficulties, along with UI colors.
-  - `ScoreEntry`: Struct representing a single player's result.
-  - `Scoreboard`: Handles file I/O, sorting (high-to-low), and specialized leaderboard display.
+  - `App`: Central state manager holding `Screen` state, game parameters, and UI states (`ListState`, `TableState`).
+  - `Screen`: Enum representing the current UI view (MainMenu, DifficultySelect, Playing, etc.).
+  - `Scoreboard`: Manages `scoreboard.json`.
 
 ## Key Features & Logic
-1. **Configurable Difficulty & Theming**: Generates `config.json` with customizable ranges, attempts, and time limits for Easy, Medium, and Hard. It also contains a `theme` section for mapping UI states (e.g., success, error, banner) to specific terminal colors.
-2. **Game Loop**: Nested structure—Outer loop for replaying games, inner loop for difficulty selection and the attempt limit.
-3. **Scoring System**: 
+1. **Reactive TUI**: Transitioned from blocking IO to an event-driven loop with 50ms polling.
+2. **Dynamic UI Rendering**: Modular drawing functions (`draw_main_menu`, `draw_playing`, etc.) using Ratatui's layout and widget systems. Includes a visual **Number Line Range Indicator** that narrows as the player guesses.
+3. **Accessibility Hints**: "Too small! ↑" and "Too big! ↓" hints are color-coded and include directional icons to help younger players.
+4. **Keyboard-Only Navigation**: 
+   - 'P' to Play, 'S' for Scoreboard, 'Q' to Quit.
+   - Arrow keys for lists and tables.
+   - Numeric input for guesses; textual input for high-score names.
+5. **Scoring System**: 
    - `Score = ((Max Attempts + 1 - Used Attempts) * 500) + (Remaining Time * 2)`.
-   - Max time: 30s. Exceeding this results in a score of 0.
-3. **Scoreboard Display**:
-   - Displays Top 10 globally.
-   - If player is outside Top 10, displays `±5` ranks around the player's current position.
-   - Uses field-based comparison for highlighting the current entry.
-4. **UX/UI**:
-   - ASCII Art banner (85 chars wide).
-   - Rules box perfectly aligned to the banner width.
-   - 3-2-1 countdown using `std::thread::sleep` after the player presses Enter.
-   - Input sanitization for non-numeric entries.
+   - Time limit defined per difficulty in `config.json`.
 
 ## Current State
 - **Build Status**: Passing `cargo check`.
+- **UI**: Centered, responsive, and themed.
 - **Files**:
-  - `src/main.rs`: Full source code.
-  - `Cargo.toml`: Dependency management.
-  - `README.md`: End-user documentation.
-  - `scoreboard.json`: Local persistence (created on first save).
+  - `src/main.rs`: Full TUI implementation.
+  - `Cargo.toml`: Dependency updates (removed `dialoguer`, `colored`, `console`).
+  - `README.md` & `HANDOVER.md`: Updated documentation.
 
 ## Potential Next Steps
 - Add unit tests for the scoring formula.
-- Implement difficulty levels (different ranges or attempt limits).
-- Add color support using a crate like `colored` or `termion`.
+- Add sound effects using a crate like `rodio`.
+- Implement a global high-score server/API.
