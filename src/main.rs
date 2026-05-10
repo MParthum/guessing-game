@@ -123,6 +123,7 @@ enum Screen {
     Playing,
     GameOver(bool), // won
     HighscoreInput,
+    NinaEasterEgg,
     Scoreboard,
 }
 
@@ -360,12 +361,25 @@ where
                             }
                             KeyCode::Enter => {
                                 if !app.guess_input.is_empty() {
-                                    if let Some(mut score) = app.last_score.take() {
+                                    if app.guess_input.to_lowercase() == "nina" {
+                                        app.current_screen = Screen::NinaEasterEgg;
+                                    } else if let Some(mut score) = app.last_score.take() {
                                         score.name = app.guess_input.clone();
                                         app.scoreboard.add_score(score.clone());
                                         app.current_screen = Screen::Scoreboard;
                                         app.table_state.select(app.scoreboard.entries.iter().position(|e| e == &score));
                                     }
+                                }
+                            }
+                            _ => {}
+                        },
+                        Screen::NinaEasterEgg => match key.code {
+                            KeyCode::Enter => {
+                                if let Some(mut score) = app.last_score.take() {
+                                    score.name = app.guess_input.clone();
+                                    app.scoreboard.add_score(score.clone());
+                                    app.current_screen = Screen::Scoreboard;
+                                    app.table_state.select(app.scoreboard.entries.iter().position(|e| e == &score));
                                 }
                             }
                             _ => {}
@@ -413,6 +427,7 @@ fn ui(f: &mut Frame, app: &mut App) {
         Screen::Playing => draw_playing(f, size, app),
         Screen::GameOver(won) => draw_game_over(f, size, app, won),
         Screen::HighscoreInput => draw_highscore_input(f, size, app),
+        Screen::NinaEasterEgg => draw_nina_easter_egg(f, size),
         Screen::Scoreboard => draw_scoreboard(f, size, app),
     }
 }
@@ -683,6 +698,25 @@ fn draw_highscore_input(f: &mut Frame, area: Rect, app: &App) {
         .block(Block::default().borders(Borders::ALL).border_style(Style::default().fg(MOCHA_PINK)).bg(MOCHA_MANTLE))
         .alignment(Alignment::Center);
     f.render_widget(input, chunks[1]);
+}
+
+fn draw_nina_easter_egg(f: &mut Frame, area: Rect) {
+    let cat = r#"
+    /\_____/\
+   /  o   o  \
+  ( ==  ^  == )
+   )         (
+  (           )
+ ( (  )   (  ) )
+(__(__)___(__)__)
+"#;
+    let para = Paragraph::new(format!("{}\n\nMeow! Press Enter to continue...", cat))
+        .alignment(Alignment::Center)
+        .fg(MOCHA_PINK)
+        .block(Block::default().borders(Borders::ALL).border_style(Style::default().fg(MOCHA_SURFACE2)).bg(MOCHA_MANTLE));
+    
+    let area = centered_rect(50, 40, area);
+    f.render_widget(para, area);
 }
 
 fn draw_scoreboard(f: &mut Frame, area: Rect, app: &mut App) {
